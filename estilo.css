@@ -1,0 +1,241 @@
+
+
+:root {
+  --bg:             #070707;
+  --bg-card:        #111111;
+  --bg-alt:         #101013;      
+  --bg-link-card:   #5e5e5e;
+  --bg-enviar:      #ff5100;
+
+  --text-main:       white;      
+  --text-link-card:  #ffffff;
+  --link-card-hover: black;
+  
+  --title-aux:   #505050;
+  --title-card:  #868686;
+  --text-hover:  #2b2b2b;
+
+  --nav-bar:     #000000;
+
+  --border-card: #2c2c2c;
+}
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    font-family: sans-serif;
+    background-color: var(--bg);
+    color: var(--text-main);
+}
+
+/* ================= NAVBAR ================= */
+#navbar{
+    position: fixed; /*Fixar a barra encima*/
+    width: 100%;
+    padding: 20px 40px;
+    background-color: var(--nav-bar);
+    z-index: 100;
+}
+
+.nav-links{
+    display: flex;
+    gap: 35px;
+    list-style: none; /*Retirar aqueles marcadores de lista do HTML*/
+    justify-content: right;
+}
+
+.nav-link{
+    text-decoration: none; /*Tirar sublinhado*/
+    color: var(--text-main);
+    font-weight: bold; /*Negrito*/
+    transition: 0.3s; /*Efeito para não ficar uma transição dura*/
+}
+
+.nav-link:hover{
+    color: var(--text-hover);
+}
+
+
+/* ================= SECTIONS ================= */
+.section{
+    padding: 80px 10%;
+}
+
+.section-title{
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 60px;
+}
+
+.section-title span{
+    color: var(--title-aux);
+}
+
+
+/* ================= SOBRE ================= */
+.sobre-grid{
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 50px;
+    flex-wrap: wrap;
+}
+
+.sobre-foto img{
+    width: 280px;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 20px;
+    border: 2px solid var(--text-main);
+}
+
+.sobre-texto{
+    max-width: 600px;
+    font-size: 1.1rem;
+    line-height: 1.8;
+}
+
+.sobre-texto p{
+    margin-bottom: 20px;
+}
+
+
+/* ================= FORMAÇÃO ================= */
+.formacao-container{
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.formacao-card{
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-card);
+    border-radius: 15px;
+    padding: 25px;
+    width: 320px;
+    transition: 0.3s;
+}
+
+.formacao-card:hover{  /*Dar um efeito dinâmico no hover*/
+    transform: translateY(-5px);
+    border-color: var(--text-main);
+}
+
+.formacao-card h3{
+    margin-bottom: 10px;
+    color: var(--title-card);
+}
+
+.formacao-card p{
+    margin-bottom: 8px;
+    line-height: 1.5;
+}
+
+
+    /* ================= PORTFÓLIO ================= */
+
+.portfolio-container{
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.portfolio-card{
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-card);
+    border-radius: 15px;
+    padding: 30px;
+    width: 350px;
+    transition: 0.3s;
+}
+
+.portfolio-card:hover{ /*Dar um efeito dinâmico no hover*/
+    transform: translateY(-5px);
+    border-color: var(--text-main);
+}
+
+.portfolio-card h3{
+    color: var(--title-card);
+    margin-bottom: 15px;
+}
+
+.portfolio-card p{
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.portfolio-link{
+    display: inline-block;
+    text-decoration: none;
+    background-color: var(--bg-link-card);
+    color: var(--text-link-card);
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.portfolio-link:hover{
+    background-color: var(--link-card-hover);
+}
+
+
+/* ================= Contato ================= */
+.form-contato{
+    max-width: 600px;
+    margin: auto;
+
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-contato input,
+.form-contato textarea{
+    padding: 15px;
+    border-radius: 10px;
+    border: none;
+    font-size: 1rem;
+}
+
+.form-contato textarea{
+    height: 150px;
+    resize: none;
+}
+
+.form-contato button{
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+
+    background-color: var(--bg-enviar);
+    color: var(--text-main);
+
+    font-size: 1rem;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.form-contato button:hover{
+    opacity: 0.8;
+}
+/* Adaptar mobile*/
+@media(max-width: 768px){
+    .sobre-grid{
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .sobre-foto img{
+        width: 220px;
+        height: 220px;
+    }
+}
